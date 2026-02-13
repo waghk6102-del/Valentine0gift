@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Valentine's Surprise ❤️</title>
+    <style>
+        body {
+            background-color: #ffe5ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+        }
+        h1 { color: #ff4d6d; font-size: 1.8rem; }
+        .gif { width: 200px; margin-bottom: 20px; border-radius: 10px; }
+        .buttons { display: flex; justify-content: space-around; margin-top: 20px; }
+        button {
+            padding: 10px 25px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn {
+            background-color: #6c757d;
+            color: white;
+            position: absolute; /* Halvanya sathi */
+        }
+        #success-message { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainBox">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIwdWswYjBqZTVoOXk2ZW9nYnh3ZXkyeDduamRrbmRpazFjY2l3ayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L8uY6f0h7t6pT4V9jH/giphy.gif" alt="Love GIF" class="gif">
+        
+        <div id="askContainer">
+            <h1>Will you be my Valentine? ❤️</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="celebrate()">Yes! 😍</button>
+                <button id="noBtn" onmouseover="moveButton()">No 😢</button>
+            </div>
+        </div>
+
+        <div id="success-message">
+            <h1 style="font-size: 2.5rem;">YAAAYYY! 🎉❤️</h1>
+            <p>I knew it! तू माझ्या आयुष्यातील सर्वात सुंदर गोष्ट आहेस.</p>
+            <p style="font-size: 50px;">🌹✨💍</p>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            var x = Math.random() * (window.innerWidth - document.getElementById('noBtn').offsetWidth);
+            var y = Math.random() * (window.innerHeight - document.getElementById('noBtn').offsetHeight);
+            document.getElementById('noBtn').style.left = x + 'px';
+            document.getElementById('noBtn').style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('askContainer').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            document.getElementById('mainBox').style.borderColor = "#ff4d6d";
+            
+            // Background color badlavne
+            document.body.style.backgroundColor = "#ffb3c1";
+            
+            // Confetti effect (optional alert)
+            alert("Happy Valentine's Day Love! ❤️");
+        }
+    </script>
+
+</body>
+</html>
